@@ -23,7 +23,7 @@ jupyter lab N-MNIST_exp.ipynb
 
 Run the cells from top to bottom. Tonic downloads the original dataset splits on first use, then the notebook selects the smaller experimental subsets. The first cell uses `../tutorials/data`, while the training setup uses `./data`. Set the first cell's `save_to` to `./data` to reuse one download location.
 
-You can run through the event plots and CNN model summary before starting training in the final cell.
+You can run through the event plots and CNN model summary before starting training in the `trainer.fit` cell.
 
 ## Training and evaluation
 
@@ -35,11 +35,7 @@ You can run through the event plots and CNN model summary before starting traini
 
 The training loader uses batches of 32. The CNN uses Adam and cross-entropy loss, and PyTorch Lightning is configured for up to 30 epochs on one device. The notebook selects CUDA when available and lets Lightning choose the device otherwise. Checkpoints are ranked by training loss.
 
-The saved notebook contains preprocessing plots and a model summary. Its recorded training run was interrupted. After a successful fit, run the following in a new cell to measure test loss on the held-out subset. [PyTorch Lightning evaluation docs](https://lightning.ai/docs/pytorch/stable/reference/common/evaluation_intermediate)
-
-```python
-trainer.test(model=model, datamodule=data_module, ckpt_path="best")
-```
+After training, run the **Test set evaluation** cell to see loss and accuracy on the 5,000 held-out examples and plot a Matplotlib confusion matrix. Each row shows how often examples of that true digit were assigned to each predicted digit. To evaluate a saved model, load the test data and set `test_checkpoint` to the path of its `.ckpt` file. [PyTorch Lightning evaluation docs](https://lightning.ai/docs/pytorch/stable/reference/common/evaluation_intermediate)
 
 ## Dataset credit
 
